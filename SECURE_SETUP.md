@@ -4,7 +4,7 @@ This guide shows how to run the Google API Demo backend server with secure OAuth
 
 ## Architecture
 
-- **Backend**: Node.js/Express server (port 3001) - client secret stored securely
+- **Backend**: Python/Flask server (port 3001) - client secret stored securely
 - **Security**: All Google API calls go through the backend proxy
 - **Mobile Ready**: CORS configured for React Native and Expo apps
 
@@ -14,20 +14,14 @@ This guide shows how to run the Google API Demo backend server with secure OAuth
 
 ```bash
 # Install dependencies
-npm install
+pip install -r requirements.txt
 
 # Create environment file
-cat > .env << EOF
-REACT_APP_GOOGLE_CLIENT_ID_WEB=your_client_id_here
-REACT_APP_GOOGLE_CLIENT_SECRET_WEB=your_client_secret_here
-REDIRECT_URI=http://localhost:3000
-PORT=3001
-FRONTEND_URL=http://localhost:3000
-NODE_ENV=development
-EOF
+cp env.example .env
+# Edit .env file with your Google OAuth credentials
 
 # Start backend server
-npm run dev
+python app.py
 ```
 
 ### 2. Google Cloud Console Setup

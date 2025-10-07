@@ -1,15 +1,15 @@
 # Google API Demo Backend
 
-A secure Node.js/Express backend server for Google API integration with Photo Picker support, Drive file browsing, and Calendar event viewing. Designed for mobile applications and web clients.
+A secure Python/Flask backend server for Google API integration with Photo Picker support, Drive file browsing, and Calendar event viewing. Designed for mobile applications and web clients.
 
 ## 🚀 Quick Start
 
 ```bash
 # Install dependencies
-npm install
+pip install -r requirements.txt
 
 # Start the server
-npm start
+python app.py
 
 # Server runs on http://localhost:3001
 ```
@@ -17,15 +17,15 @@ npm start
 ## 📋 Complete Setup
 
 ### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
+- Python (v3.8 or higher)
+- pip
 - Google Cloud Console account
 
 ### 1. Install Dependencies
 
 ```bash
 # Install all required dependencies
-npm install
+pip install -r requirements.txt
 ```
 
 ### 2. Environment Setup
@@ -33,15 +33,16 @@ npm install
 Create a `.env` file in the root directory:
 
 ```bash
-# Create environment file with your Google OAuth credentials
-cat > .env << EOF
-REACT_APP_GOOGLE_CLIENT_ID_WEB=your_web_client_id_here
-REACT_APP_GOOGLE_CLIENT_SECRET_WEB=your_web_client_secret_here
-REDIRECT_URI=http://localhost:3000
-PORT=3001
-FRONTEND_URL=http://localhost:3000
-NODE_ENV=development
-EOF
+# Copy the example environment file
+cp env.example .env
+
+# Edit the .env file with your Google OAuth credentials
+# REACT_APP_GOOGLE_CLIENT_ID_WEB=your_web_client_id_here
+# REACT_APP_GOOGLE_CLIENT_SECRET_WEB=your_web_client_secret_here
+# REDIRECT_URI=http://localhost:3000
+# PORT=3001
+# FRONTEND_URL=http://localhost:3000
+# NODE_ENV=development
 ```
 
 ### 3. Google Cloud Console Setup
@@ -64,10 +65,10 @@ EOF
 
 ```bash
 # Development mode with auto-restart
-npm run dev
+python app.py
 
-# Or production mode
-npm start
+# Or production mode (with gunicorn)
+gunicorn -w 4 -b 0.0.0.0:3001 app:app
 ```
 
 ## 🎯 Features
@@ -82,19 +83,18 @@ npm start
 
 ## 🏗️ Architecture
 
-- **Backend**: Node.js/Express API (port 3001) - OAuth handling and API proxy
+- **Backend**: Python/Flask API (port 3001) - OAuth handling and API proxy
 - **Security**: Client secret stored safely on server
 - **APIs**: Google Drive, Calendar, Photos, and People APIs
 - **Mobile Ready**: CORS configured for React Native and Expo apps
 
 ## 🔧 Development
 
-### Available Scripts
+### Available Commands
 
 ```bash
-npm start          # Start production server
-npm run dev        # Start development server with auto-restart
-npm install        # Install dependencies
+python app.py      # Start development server
+pip install -r requirements.txt  # Install dependencies
 ```
 
 ### API Endpoints
